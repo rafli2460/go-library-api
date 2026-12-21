@@ -46,7 +46,7 @@ func (r *repository) getByID(ctx context.Context, id int64) (Loan, error) {
 
 func (r *repository) listByUser(ctx context.Context, userID int64) ([]Loan, error) {
 	loans := []Loan{}
-	err := r.db.SelectContext(ctx, &loans, "SELECT * FROM loans WHERE user_us = ? ORDER BY id DESC", userID)
+	err := r.db.SelectContext(ctx, &loans, "SELECT * FROM loans WHERE user_id = ? ORDER BY id DESC", userID)
 	return loans, err
 }
 
