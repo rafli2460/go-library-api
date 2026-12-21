@@ -1,0 +1,6 @@
+# Jangan ikut dimasukkan ke image: berisi rahasia atau tidak dibutuhkan untuk build.
+.env
+*.db
+*.exe
+.git
+docs

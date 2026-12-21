@@ -1,0 +1,40 @@
+# Nilai ${...} dibaca otomatis dari file .env di folder yang sama.
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      # Hanya dipakai saat volume masih kosong (start pertama). Lihat docs/tugas-06-docker-mysql.md.
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?isi MYSQL_ROOT_PASSWORD di file .env}
+      MYSQL_DATABASE: ${DB_NAME:?isi DB_NAME di file .env}
+      MYSQL_USER: ${DB_USER:?isi DB_USER di file .env}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?isi DB_PASSWORD di file .env}
+    ports:
+      # 127.0.0.1: hanya bisa diakses dari laptop ini, tidak dari jaringan Wi-Fi/LAN.
+      - "127.0.0.1:${DB_PORT:-3306}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      # Lewat TCP (-h 127.0.0.1), supaya baru dianggap sehat setelah MySQL selesai inisialisasi.
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  backend:
+    build: .
+    environment:
+      PORT: "8080"
+      DB_HOST: mysql # nama service di atas, bukan localhost
+      DB_PORT: "3306"
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME}
+      JWT_SECRET: ${JWT_SECRET:?isi JWT_SECRET di file .env}
+    ports:
+      - "127.0.0.1:${PORT:-8080}:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  mysql-data:

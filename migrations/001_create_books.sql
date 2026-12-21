@@ -1,0 +1,9 @@
+CREATE TABLE books (
+    id         BIGINT       NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    title      VARCHAR(255) NOT NULL,
+    author     VARCHAR(255) NOT NULL,
+    isbn       VARCHAR(20)  NOT NULL UNIQUE,
+    stock      INT          NOT NULL DEFAULT 0 CHECK (stock >= 0),
+    created_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

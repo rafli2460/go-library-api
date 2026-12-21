@@ -1,0 +1,8 @@
+CREATE TABLE users (
+    id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    password varchar(255) NOT NULL,
+    role VARCHAR (255) NOT NULL DEFAULT 'member' CHECK (role IN ('member', 'admin')),
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
