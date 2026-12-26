@@ -5,6 +5,7 @@ import (
 	"io/fs"
 	"log"
 
+	"github.com/go-sqlex/sqlex"
 	"github.com/gofiber/fiber/v3"
 	"github.com/joho/godotenv"
 	"github.com/rafli024/go-library-api/internal/config"
@@ -37,6 +38,11 @@ func main() {
 		log.Fatal("Gagal menjalankan migrasi: ", err)
 	}
 
+	log.Fatal(newApp(db, a).Listen(":" + cfg.Port))
+}
+
+// newApp merakit semua route. Dipisah dari main supaya test memakai app yang sama persis.
+func newApp(db *sqlex.DB, a *auth.Auth) *fiber.App {
 	app := fiber.New()
 
 	app.Get("/health", func(c fiber.Ctx) error {
@@ -51,5 +57,5 @@ func main() {
 	user.Register(app, db, a)
 	loan.Register(app, db, a, books)
 
-	log.Fatal(app.Listen(":" + cfg.Port))
+	return app
 }

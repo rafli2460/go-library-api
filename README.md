@@ -65,6 +65,15 @@ docker compose exec mysql mysql -u library -p library -e "UPDATE users SET role 
 
 ## Tests
 
+The integration tests in `cmd/api` call every endpoint against a real MySQL database. Start the test database first. It runs on port 3307 and keeps its data in memory, so your development data is never touched.
+
 ```bash
+docker compose up -d --wait mysql-test
 go test ./...
+```
+
+To run only the unit tests, without a database:
+
+```bash
+go test -short ./...
 ```

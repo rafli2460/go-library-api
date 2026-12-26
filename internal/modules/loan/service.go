@@ -24,7 +24,7 @@ type Service struct {
 
 func (s *Service) Borrow(ctx context.Context, userID, bookID int64) (Loan, error) {
 	if bookID <= 0 {
-		return Loan{}, fmt.Errorf("%w: book_id waji diisi", ErrInvalidInput)
+		return Loan{}, fmt.Errorf("%w: book_id wajib diisi", ErrInvalidInput)
 	}
 
 	tx, err := s.db.BeginTxx(ctx, nil)

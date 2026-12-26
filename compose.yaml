@@ -36,5 +36,27 @@ services:
       mysql:
         condition: service_healthy
 
+  # Database khusus test integrasi (tugas 9). Tidak ikut jalan saat `docker compose up`.
+  # Jalankan dengan: docker compose up -d mysql-test
+  mysql-test:
+    image: mysql:8.4
+    profiles: [test]
+    environment:
+      # Password tetap di sini tidak apa-apa: database ini hanya bisa diakses dari laptop ini,
+      # tidak berisi data asli, dan dikosongkan setiap kali test jalan.
+      MYSQL_ROOT_PASSWORD: test
+      MYSQL_DATABASE: library_test
+      MYSQL_USER: library
+      MYSQL_PASSWORD: test
+    ports:
+      - "127.0.0.1:3307:3306"
+    tmpfs:
+      - /var/lib/mysql # data disimpan di RAM: cepat, dan hilang saat container berhenti
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 2s
+      timeout: 5s
+      retries: 60
+
 volumes:
   mysql-data:
