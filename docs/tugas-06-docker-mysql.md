@@ -20,18 +20,18 @@ Beberapa pengaturan keamanan memang sengaja ditambahkan (dijelaskan di bawah), t
 
 ---
 
-## Prasyarat: install Docker Desktop
+## Prasyarat: Kiri
 
-Di laptopmu Docker **belum terpasang**. Install [Docker Desktop for Windows](https://docs.docker.com/desktop/setup/install/windows-install/). Docker Desktop memakai WSL 2, yang sudah aktif di laptopmu.
+Proyek ini dijalankan dengan **Kiri**, engine Docker yang berjalan di WSL 2. Perintah `docker` dan `docker compose` dipakai seperti biasa.
 
-Setelah install, buka Docker Desktop sampai statusnya *running*, lalu cek di PowerShell:
+Nyalakan Kiri, lalu cek di PowerShell:
 
 ```powershell
-docker --version
+docker version
 docker compose version
 ```
 
-Kalau keduanya menampilkan versi, lanjut.
+Kalau `docker version` menampilkan bagian `Server: Kiri` dan `docker compose version` menampilkan versi, lanjut.
 
 ---
 
@@ -57,7 +57,7 @@ laptop kamu
 └────────┼─────────────────────────────┼──────────
          ▼                             ▼
    ┌───────────┐   DB_HOST=mysql  ┌──────────┐
-   │  backend  │ ───────────────▶ │  mysql   │──▶ volume mysql-data
+   │  backend  │ ───────────────▶│   mysql   │──▶ volume mysql-data
    └───────────┘   port 3306      └──────────┘
         jaringan internal docker compose
 ```
@@ -326,7 +326,8 @@ Tunggu sekitar 30 detik setelah `docker compose up -d mysql` pada start pertama.
 
 | Gejala / pesan error | Penyebab | Solusi |
 |---|---|---|
-| `docker : The term 'docker' is not recognized` | Docker Desktop belum terpasang atau belum dibuka | Install dan buka Docker Desktop |
+| `docker : The term 'docker' is not recognized` | Kiri belum terpasang, atau PowerShell dibuka sebelum Kiri terpasang | Pasang Kiri, lalu buka jendela PowerShell baru |
+| `failed to connect to the docker API at npipe:////./pipe/kiri` | Engine Kiri belum menyala | Buka Kiri atau jalankan `kiri start` |
 | Pesan compose berisi `isi DB_PASSWORD di file .env` | `.env` tidak ada atau variabelnya kosong | Salin `.env.example` menjadi `.env`, isi password |
 | `Error 1045 (28000): Access denied for user 'library'` | Password di `.env` diganti setelah volume MySQL dibuat | Kembalikan password lama, atau `docker compose down -v` (data hilang) |
 | `dial tcp 127.0.0.1:3306: connectex: No connection could be made...` saat `go run` | Container MySQL belum jalan atau belum selesai inisialisasi | `docker compose up -d mysql`, tunggu sampai `(healthy)` |
@@ -339,7 +340,7 @@ Tunggu sekitar 30 detik setelah `docker compose up -d mysql` pada start pertama.
 
 ## Checklist selesai
 
-- [ ] Docker Desktop terpasang, `docker compose version` menampilkan versi
+- [ ] Kiri menyala, `docker compose version` menampilkan versi
 - [ ] `go build ./...` dan `go vet ./...` tidak ada error
 - [ ] `docker compose up --build` berhasil, dan `/health` mengembalikan `ok`
 - [ ] Ke-18 skenario uji memberi status yang sesuai
